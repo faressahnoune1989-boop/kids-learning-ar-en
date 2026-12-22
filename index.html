@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تطبيق تعليمي تفاعلي للصغار (3–5 سنوات) لتعلّم الحروف العربية والإنجليزية، الأرقام، الألوان، الأشكال، الحيوانات وأصواتها، والكتابة باليد." />
+  <title>نجم التعلّم | Learning Star</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="sunny">
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon animate-float">⭐</div>
+        <div>
+          <h1 class="brand-title">
+            نجم التعلّم <span class="ltr" style="color:var(--muted); font-weight:700; font-size:0.95rem;">| Learning Star</span>
+          </h1>
+          <p class="brand-sub">للصغار (3–5 سنوات) • عربي وإنجليزي</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="stars-btn" type="button" class="kid-btn pill-btn stars-pill" title="جوائزك والملصقات">
+          <span id="star-icon">⭐</span>
+          <span id="star-count">0</span>
+        </button>
+        <button id="sound-toggle" type="button" class="kid-btn pill-btn">🔊 الصوت</button>
+        <button id="lang-toggle" type="button" class="kid-btn pill-btn">عربي + EN</button>
+      </div>
+    </header>
+
+    <!-- Personalized Welcome Banner -->
+    <section class="welcome-banner">
+      <div>
+        <div id="welcome-text" class="welcome-text">مرحبًا أيها البطل الصغير! 🌟</div>
+        <div id="welcome-sub" class="welcome-sub">يمكنك إضافة اسم طفلك وتغيير الألوان من الزر المجاور</div>
+      </div>
+      <button id="customize-btn" type="button" class="kid-btn welcome-edit-btn">🎨 تخصيص الاسم والألوان</button>
+    </section>
+
+    <!-- Customize Panel -->
+    <section id="customize-panel" class="panel-card hidden animate-pop">
+      <div class="panel-header">
+        <h2 class="panel-title">🎨 تخصيص التطبيق | Customize</h2>
+        <button id="close-customize" type="button" class="kid-btn pill-btn">إغلاق ✕</button>
+      </div>
+
+      <div class="settings-row">
+        <label for="child-name-input" class="settings-label">اسم الطفل للترحيب والتشجيع:</label>
+        <div class="name-input-group">
+          <input id="child-name-input" type="text" class="name-input" maxlength="24" placeholder="مثال: آدم، مريم، سارة..." />
+          <button id="save-name-btn" type="button" class="kid-btn save-btn">حفظ الاسم ✓</button>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label">اختر ألوان التطبيق المفضلة:</span>
+        <div id="theme-swatches" class="theme-swatches"></div>
+      </div>
+    </section>
+
+    <!-- Trophy / Sticker Panel -->
+    <section id="trophy-panel" class="panel-card hidden animate-pop" style="border-color:#facc15;">
+      <div class="panel-header">
+        <h2 class="panel-title">🏆 ملصقات البطل | Star Stickers</h2>
+        <button id="close-trophy" type="button" class="kid-btn pill-btn">إغلاق ✕</button>
+      </div>
+      <p class="panel-desc">اجمع النجوم لتفتح ملصقات جديدة! كل 3 نجوم تفتح ملصقًا مميزًا.</p>
+      <div id="sticker-grid" class="stickers-grid"></div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs-nav" aria-label="أقسام التطبيق">
+      <button data-tab="letters" class="tab-btn kid-btn active" style="background:#DBEAFE; border-color:#60A5FA; color:#1E3A8A;">
+        <span class="tab-emoji">🔤</span><span>الحروف</span>
+      </button>
+      <button data-tab="numbers" class="tab-btn kid-btn" style="background:#DCFCE7; border-color:#4ADE80; color:#14532D;">
+        <span class="tab-emoji">🔢</span><span>الأرقام</span>
+      </button>
+      <button data-tab="colors" class="tab-btn kid-btn" style="background:#FFEDD5; border-color:#FB923C; color:#7C2D12;">
+        <span class="tab-emoji">🎨</span><span>الألوان</span>
+      </button>
+      <button data-tab="shapes" class="tab-btn kid-btn" style="background:#CFFAFE; border-color:#22D3EE; color:#164E63;">
+        <span class="tab-emoji">🔷</span><span>الأشكال</span>
+      </button>
+      <button data-tab="animals" class="tab-btn kid-btn" style="background:#FEF3C7; border-color:#FBBF24; color:#78350F;">
+        <span class="tab-emoji">🐾</span><span>الحيوانات</span>
+      </button>
+      <button data-tab="trace" class="tab-btn kid-btn" style="background:#F3E8FF; border-color:#C084FC; color:#581C87;">
+        <span class="tab-emoji">✏️</span><span>الكتابة</span>
+      </button>
+      <button data-tab="quiz" class="tab-btn kid-btn" style="background:#FFE4E6; border-color:#FB7185; color:#881337;">
+        <span class="tab-emoji">🎮</span><span>الألعاب</span>
+      </button>
+    </nav>
+
+    <!-- Main Dynamic Stage -->
+    <main id="app-stage" class="stage"></main>
+
+    <footer class="app-footer">
+      المس أي بطاقة لسماع النطق بالعربية والإنجليزية • <span class="ltr">Tap any card to listen!</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
